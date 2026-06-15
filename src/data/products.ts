@@ -1,11 +1,8 @@
-import { X, CheckCircle, ExternalLink, Zap, Shield, Globe, Headphones } from "lucide-react";
 import { fe, shb, tnex, vib, f88, swad, lotte, mb, vpbank, uob } from "@/assets/images";
-
-// ─── DATA ────────────────────────────────────────────────────────────────────
 
 export const LOAN_PRODUCTS = [
   {
-    id: "FE001", type: "loan" as const,
+    id: "FE001", type: "loan" as const, slug: "fe-credit",
     company: "FE Credit", logo: fe,
     highlight: "Vay nhanh chóng · Thủ tục đơn giản · Giải ngân trong 24h",
     badge: "Phê duyệt nhanh", badgeColor: "#16A34A",
@@ -17,7 +14,7 @@ export const LOAN_PRODUCTS = [
     link: "https://fin.mfast.vn/?pageID=6719013&platform=mfast",
   },
   {
-    id: "SHB001", type: "loan" as const,
+    id: "SHB001", type: "loan" as const, slug: "shb-finance",
     company: "SHB Finance", logo: shb,
     highlight: "Hồ sơ linh hoạt · Hỗ trợ 24/7 · Giải ngân nhanh 12-24h",
     badge: "Hỗ trợ 24/7", badgeColor: "#F59E0B",
@@ -29,7 +26,7 @@ export const LOAN_PRODUCTS = [
     link: "https://appay.cloudcms.vn/finance/shb_leadgen_direct/onboarding?code=6719013",
   },
   {
-    id: "TNEX001", type: "loan" as const,
+    id: "TNEX001", type: "loan" as const, slug: "tnex",
     company: "TNEX", logo: tnex,
     highlight: "100% online · Không gặp mặt · Duyệt 30 phút",
     badge: "100% Online", badgeColor: "#3B82F6",
@@ -41,7 +38,7 @@ export const LOAN_PRODUCTS = [
     link: "https://sc.mfast.vn/tnex_lending?code=6719013",
   },
   {
-    id: "VIB001", type: "loan" as const,
+    id: "VIB001", type: "loan" as const, slug: "vib-finance",
     company: "VIB Finance", logo: vib,
     highlight: "Vay nhanh dễ dàng · Thủ tục đơn giản · Lãi ưu đãi",
     badge: "Lãi ưu đãi", badgeColor: "#16A34A",
@@ -53,7 +50,7 @@ export const LOAN_PRODUCTS = [
     link: "https://sc.mfast.vn/vib_quick_cash?code=6719013",
   },
   {
-    id: "F88001", type: "loan" as const,
+    id: "F88001", type: "loan" as const, slug: "f88",
     company: "F88", logo: f88,
     highlight: "Vay cầm cố xe · Giải ngân nhanh · Lãi thấp",
     badge: "Cầm cố xe", badgeColor: "#7C3AED",
@@ -65,7 +62,7 @@ export const LOAN_PRODUCTS = [
     link: "https://sc.mfast.vn/f88_lending?code=6719013",
   },
   {
-    id: "SWAD001", type: "loan" as const,
+    id: "SWAD001", type: "loan" as const, slug: "sawad",
     company: "Sawad", logo: swad,
     highlight: "Vay theo đăng ký xe · Duyệt linh hoạt · Hỗ trợ nợ xấu",
     badge: "Nợ xấu OK", badgeColor: "#F59E0B",
@@ -77,7 +74,7 @@ export const LOAN_PRODUCTS = [
     link: "https://sc.mfast.vn/sawad?sale_code=6719013",
   },
   {
-    id: "LOTTE001", type: "loan" as const,
+    id: "LOTTE001", type: "loan" as const, slug: "lotte-finance",
     company: "Lotte Finance", logo: lotte,
     highlight: "Hỗ trợ tài chính linh hoạt · Không thẩm định · Dành cho mọi đối tượng",
     badge: "Không thẩm định", badgeColor: "#DC2626",
@@ -92,7 +89,7 @@ export const LOAN_PRODUCTS = [
 
 export const BANK_PRODUCTS = [
   {
-    id: "MB001", type: "bank" as const,
+    id: "MB001", type: "bank" as const, slug: "mb-bank",
     company: "MB Bank", logo: mb,
     highlight: "Ngân hàng số hiện đại · Giao dịch tiện lợi · Mở online 100%",
     badge: "🔥 Phổ biến nhất", badgeColor: "#DC2626",
@@ -103,7 +100,7 @@ export const BANK_PRODUCTS = [
     link: "https://sc.mfast.vn/mbbank_nhn?code=6719013",
   },
   {
-    id: "VP001", type: "bank" as const,
+    id: "VP001", type: "bank" as const, slug: "vpbank-neo",
     company: "VPBank", logo: vpbank,
     highlight: "Mở tài khoản dễ dàng · Giao dịch tức thì · Ưu đãi hấp dẫn",
     badge: "⏱️ Mở nhanh 5 phút", badgeColor: "#16A34A",
@@ -114,7 +111,7 @@ export const BANK_PRODUCTS = [
     link: "https://sc.mfast.vn/vpbank_neo?code=6719013",
   },
   {
-    id: "UOB001", type: "bank" as const,
+    id: "UOB001", type: "bank" as const, slug: "uob-bank",
     company: "UOB Bank", logo: uob,
     highlight: "Ngân hàng quốc tế · Dịch vụ đẳng cấp · Bảo mật tuyệt đối",
     badge: "🌍 Quốc tế", badgeColor: "#F97316",
@@ -126,160 +123,6 @@ export const BANK_PRODUCTS = [
   },
 ];
 
-// ─── TYPES ───────────────────────────────────────────────────────────────────
-
 export type LoanProduct = typeof LOAN_PRODUCTS[0];
 export type BankProduct = typeof BANK_PRODUCTS[0];
 export type AnyProduct = LoanProduct | BankProduct;
-
-// ─── MODAL ───────────────────────────────────────────────────────────────────
-
-const featureIcons: Record<string, React.ReactNode> = {
-  "Duyệt tự động":        <Zap className="w-4 h-4" />,
-  "Không thế chấp":       <Shield className="w-4 h-4" />,
-  "Online 100%":           <Globe className="w-4 h-4" />,
-  "Hỗ trợ 24/7":          <Headphones className="w-4 h-4" />,
-  "Vay online 100%":       <Globe className="w-4 h-4" />,
-  "Không cần gặp mặt":    <Shield className="w-4 h-4" />,
-  "Mở online 100%":        <Globe className="w-4 h-4" />,
-  "Ngân hàng quốc tế":     <Globe className="w-4 h-4" />,
-};
-
-interface ProductDetailModalProps {
-  product: AnyProduct | null;
-  onClose: () => void;
-  onConsult: () => void;
-}
-
-export function ProductDetailModal({ product, onClose, onConsult }: ProductDetailModalProps) {
-  if (!product) return null;
-
-  const isLoan = product.type === "loan";
-  const p = product as LoanProduct;
-  const accentColor = "#16A34A";
-
-  return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-
-      {/* Modal */}
-      <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
-        {/* Close */}
-        <button onClick={onClose}
-          className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
-          <X className="w-5 h-5 text-gray-600" />
-        </button>
-
-        {/* Scrollable content */}
-        <div className="overflow-y-auto flex-1 p-8">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold mb-6"
-            style={{ borderColor: accentColor, color: accentColor }}>
-            <CheckCircle className="w-3.5 h-3.5" /> ĐỀ XUẤT CHO BẠN
-          </div>
-
-          {/* Header: logo + name + features */}
-          <div className="flex items-start gap-5 mb-6">
-            <div className="w-32 h-20 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-center p-3 flex-shrink-0 bg-white">
-              <img src={product.logo} alt={product.company} className="max-h-14 max-w-full object-contain" />
-            </div>
-            <div className="flex-1">
-              <h2 className="text-3xl font-bold text-[#1E293B] mb-1.5">{product.company}</h2>
-              <p className="text-sm text-gray-500 mb-4">{product.highlight}</p>
-              <div className="flex flex-wrap gap-2">
-                {product.features.map((f) => (
-                  <span key={f} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 text-xs font-medium text-gray-600">
-                    {featureIcons[f] ?? <CheckCircle className="w-3.5 h-3.5" />}
-                    {f}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-100 mb-6" />
-
-          {/* Stats bar */}
-          {isLoan && (
-            <div className="rounded-2xl p-5 mb-7 grid grid-cols-4 gap-4" style={{ background: "#F0FDF4" }}>
-              {[
-                { label: "Hạn mức vay",        value: `${p.min} - ${p.max}`, unit: "triệu đồng" },
-                { label: "Thời gian giải ngân", value: p.disbursement,        unit: "Giải ngân nhanh" },
-                { label: "Lãi suất chỉ từ",     value: p.interest,            unit: "/ tháng" },
-                { label: "Kỳ hạn vay",          value: p.duration,            unit: "tháng" },
-              ].map((s) => (
-                <div key={s.label} className="text-center">
-                  <div className="text-[11px] text-gray-500 font-medium uppercase tracking-wider mb-2">{s.label}</div>
-                  <div className="text-2xl font-bold leading-none" style={{ color: accentColor }}>{s.value}</div>
-                  <div className="text-xs text-gray-400 mt-1.5">{s.unit}</div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* 3 columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7">
-            {/* Ưu điểm nổi bật */}
-            <div className="rounded-2xl p-5 border border-gray-100">
-              <h4 className="font-bold text-[#1E293B] text-base mb-4">Ưu điểm nổi bật</h4>
-              <ul className="space-y-3">
-                {product.pros.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: accentColor }} />
-                    <span className="text-sm text-gray-600 leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Thông tin chi tiết */}
-            <div className="rounded-2xl p-5 border border-gray-100">
-              <h4 className="font-bold text-[#1E293B] text-base mb-4">Thông tin chi tiết</h4>
-              <ul className="space-y-3">
-                {Object.entries(product.details).map(([k, v]) => (
-                  <li key={k} className="border-b border-gray-100 pb-3 last:border-0 last:pb-0">
-                    <div className="text-[10px] text-gray-400 uppercase tracking-wider font-medium mb-1">{k}</div>
-                    <div className="text-sm font-bold text-[#1E293B] leading-snug">{v}</div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Điều kiện vay */}
-            <div className="rounded-2xl p-5 border border-gray-100">
-              <h4 className="font-bold text-[#1E293B] text-base mb-4">Điều kiện {isLoan ? "vay" : "mở thẻ"}</h4>
-              <ul className="space-y-3">
-                {product.conditions.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: accentColor }} />
-                    <span className="text-sm text-gray-600 leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Disclaimer */}
-          <p className="text-xs text-gray-400 italic mb-6 leading-relaxed">
-            * Thông tin mang tính tham khảo. Lãi suất, điều kiện thực tế theo chính sách từng đơn vị tại thời điểm đăng ký. Vui lòng đọc kỹ hợp đồng trước khi ký kết.
-          </p>
-
-          {/* Buttons */}
-          <div className="flex gap-3">
-            <a href={product.link} target="_blank" rel="noopener noreferrer"
-              className="flex-1 py-3.5 rounded-xl text-sm font-bold text-white text-center flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.98]"
-              style={{ background: accentColor }}>
-              Đăng ký ngay <ExternalLink className="w-4 h-4" />
-            </a>
-            <button onClick={() => { onClose(); onConsult(); }}
-              className="flex-1 py-3.5 rounded-xl text-sm font-bold border-2 transition-all hover:bg-green-50 active:scale-[0.98]"
-              style={{ borderColor: accentColor, color: accentColor }}>
-              Tư vấn miễn phí
-            </button>
-          </div>
-        </div>
-        {/* end scrollable */}
-      </div>
-    </div>
-  );
-}

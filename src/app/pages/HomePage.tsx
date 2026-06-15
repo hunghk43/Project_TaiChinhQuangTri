@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
   Shield, Clock, Users, TrendingUp, Star, HeadphonesIcon,
   ChevronDown, ArrowRight, AlertTriangle, CheckCircle,
@@ -8,7 +8,7 @@ import {
 import * as Accordion from "@radix-ui/react-accordion";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { vib, lotte, mb, pvcombank, vpbank, uob, fe, shb, tnex, f88, mira, swad } from "@/assets/images";
-import { ProductDetailModal, LOAN_PRODUCTS, type LoanProduct } from "../components/ProductDetailModal";
+import { LOAN_PRODUCTS, type LoanProduct } from "../../data/products";
 import {
   FadeUp, FadeIn, SlideLeft, SlideRight, ScaleIn,
   StaggerContainer, StaggerItem, HeroEntrance, HoverCard, AnimatedStat,
@@ -143,53 +143,123 @@ function PartnerSlider() {
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 export function HomePage({ onOpenConsult }: HomePageProps) {
+  const navigate = useNavigate();
   const [openFaq, setOpenFaq] = useState<string>("");
-  const [selectedProduct, setSelectedProduct] = useState<LoanProduct | null>(null);
 
   return (
     <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
 
       {/* ── HERO — entrance animation ── */}
-      <section className="relative h-screen min-h-[600px] flex items-center overflow-hidden">
+
+      {/* ── HERO — modern minimalist fintech design ── */}
+      <section className="relative min-h-[700px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <ImageWithFallback src={HERO_BG} alt="Hero background" className="w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(15,76,42,0.88) 55%, rgba(15,76,42,0.4) 100%)" }} />
+          <ImageWithFallback src={HERO_BG} alt="Hero background" className="w-full h-full object-cover scale-105" style={{ filter: "blur(2px)" }} />
+          <div className="absolute inset-0" style={{ background: "rgba(10,42,22,0.78)" }} />
         </div>
-        <div className="relative max-w-[1200px] mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="text-white">
-            {/* Badge */}
-            <HeroEntrance index={0}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur text-xs font-medium mb-6 border border-white/20">
-                <Shield className="w-3.5 h-3.5" /> Tư vấn miễn phí · Bảo mật thông tin
+        <div className="relative max-w-[1000px] mx-auto px-6 text-center flex flex-col items-center gap-5 py-20">
+
+          {/* Badge */}
+          <HeroEntrance index={0}>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/50 bg-green-900/40 backdrop-blur text-xs font-medium text-white/90 mb-2">
+              <Shield className="w-3.5 h-3.5 text-green-400" /> Tư vấn miễn phí · Bảo mật thông tin
+            </div>
+          </HeroEntrance>
+
+          {/* Title */}
+          <HeroEntrance index={1}>
+            <h1 className="text-white leading-tight" style={{ fontSize: "clamp(32px, 6vw, 56px)", fontWeight: 800, lineHeight: 1.15 }}>
+              Tư vấn giải pháp tài chính<br />phù hợp tại{" "}
+              <span style={{ color: "#4ADE80" }}>Quảng Trị</span>
+            </h1>
+          </HeroEntrance>
+
+          {/* Subtitle */}
+          <HeroEntrance index={2}>
+            <p className="text-white/75 text-base max-w-xl leading-relaxed mx-auto">
+              So sánh vay tiêu dùng, mở tài khoản ngân hàng – miễn phí tư vấn,<br className="hidden sm:block" /> không phát sinh chi phí ẩn.
+            </p>
+          </HeroEntrance>
+
+          {/* Buttons */}
+          <HeroEntrance index={3}>
+            <div className="flex flex-wrap gap-3 justify-center mt-2">
+              <button onClick={onOpenConsult} className="px-7 py-3.5 rounded-xl font-semibold text-white text-sm transition-all hover:brightness-110 active:scale-95 shadow-lg" style={{ background: "#16A34A" }}>
+                Đăng ký tư vấn miễn phí
+              </button>
+              <Link to="/vay-tieu-dung" className="px-7 py-3.5 rounded-xl font-semibold border-2 border-white/70 text-white text-sm transition-all hover:bg-white/10 active:scale-95">
+                Xem sản phẩm →
+              </Link>
+            </div>
+          </HeroEntrance>
+
+          {/* Trust Features */}
+          <HeroEntrance index={4}>
+            <div className="flex flex-col sm:flex-row justify-center gap-10 text-white mt-6">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full border border-green-400/50 flex items-center justify-center bg-green-900/40 flex-shrink-0">
+                  <Shield className="w-4 h-4 text-green-400" />
+                </div>
+                <div className="text-left">
+                  <p className="font-semibold text-sm">Miễn phí tư vấn</p>
+                  <p className="text-xs text-white/60">100% không thu phí</p>
+                </div>
               </div>
-            </HeroEntrance>
-            {/* Title */}
-            <HeroEntrance index={1}>
-              <h1 className="text-white mb-4 leading-tight" style={{ fontSize: "clamp(28px, 5vw, 48px)", fontWeight: 700 }}>
-                Tư vấn giải pháp tài chính phù hợp tại Quảng Trị
-              </h1>
-            </HeroEntrance>
-            {/* Subtitle */}
-            <HeroEntrance index={2}>
-              <p className="text-white/80 text-base mb-8 max-w-lg leading-relaxed">
-                So sánh vay tiêu dùng, mở tài khoản ngân hàng — miễn phí tư vấn, không phát sinh chi phí ẩn.
-              </p>
-            </HeroEntrance>
-            {/* Buttons */}
-            <HeroEntrance index={3}>
-              <div className="flex flex-wrap gap-3">
-                <button onClick={onOpenConsult} className="px-6 py-3.5 rounded-xl font-semibold text-white transition-all hover:opacity-90 active:scale-95 text-sm" style={{ background: "#16A34A" }}>
-                  Đăng ký tư vấn miễn phí
-                </button>
-                <Link to="/vay-tieu-dung" className="px-6 py-3.5 rounded-xl font-semibold border-2 border-white text-white transition-all hover:bg-white/10 text-sm">
-                  Xem sản phẩm →
-                </Link>
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full border border-green-400/50 flex items-center justify-center bg-green-900/40 flex-shrink-0">
+                  <CheckCircle className="w-4 h-4 text-green-400" />
+                </div>
+                <div className="text-left">
+                  <p className="font-semibold text-sm">Bảo mật tuyệt đối</p>
+                  <p className="text-xs text-white/60">Thông tin được bảo vệ</p>
+                </div>
               </div>
-            </HeroEntrance>
-          </div>
-          <div className="hidden lg:flex justify-end" />
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full border border-green-400/50 flex items-center justify-center bg-green-900/40 flex-shrink-0">
+                  <Clock className="w-4 h-4 text-green-400" />
+                </div>
+                <div className="text-left">
+                  <p className="font-semibold text-sm">Hỗ trợ nhanh chóng</p>
+                  <p className="text-xs text-white/60">Tư vấn trong 15 phút</p>
+                </div>
+              </div>
+            </div>
+          </HeroEntrance>
+
+          {/* Financial Partners */}
+          <HeroEntrance index={5}>
+            <div className="mt-6 text-center w-full">
+              <div className="flex items-center justify-center gap-3 mb-5">
+                <div className="flex-1 h-px bg-white/20 max-w-[80px]" />
+                <p className="text-white text-sm font-semibold uppercase tracking-[0.2em]">
+                  <span className="text-green-400">✦</span> Đối tác tài chính uy tín <span className="text-green-400">✦</span>
+                </p>
+                <div className="flex-1 h-px bg-white/20 max-w-[80px]" />
+              </div>
+              <div className="flex justify-center items-center divide-x divide-white/20">
+                {[
+                  { src: mb, alt: "MB Financial" },
+                  { src: fe, alt: "FE Credit" },
+                  { src: tnex, alt: "TNEX" },
+                  { src: shb, alt: "SHB Finance" },
+                  { src: vib, alt: "VIB Finance" },
+                ].map((logo) => (
+                  <div
+                    key={logo.alt}
+                    className="flex items-center justify-center px-5 first:pl-0 last:pr-0 opacity-80 hover:opacity-100 transition-opacity duration-200"
+                    style={{ height: 56 }}
+                  >
+                    <img src={logo.src} alt={logo.alt} className="max-h-10 max-w-[110px] object-contain" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </HeroEntrance>
+
         </div>
       </section>
+
+
 
       {/* ── STATS BAR — stagger counter ── */}
       <section style={{ background: "#0F4C2A" }} className="py-6">
@@ -266,11 +336,11 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
             {featuredProducts.map((p) => {
               const badgeStyle =
                 p.badgeColor === "orange" ? { bg: "bg-orange-500", text: "text-white" } :
-                p.badgeColor === "blue"   ? { bg: "bg-blue-500",   text: "text-white" } :
-                                            { bg: "bg-green-500",  text: "text-white" };
+                  p.badgeColor === "blue" ? { bg: "bg-blue-500", text: "text-white" } :
+                    { bg: "bg-green-500", text: "text-white" };
               const accentColor =
                 p.badgeColor === "orange" ? "#F59E0B" :
-                p.badgeColor === "blue"   ? "#3B82F6" : "#16A34A";
+                  p.badgeColor === "blue" ? "#3B82F6" : "#16A34A";
 
               return (
                 <StaggerItem key={p.name}>
@@ -287,7 +357,7 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
                       <div className="grid grid-cols-3 gap-3 mb-4 p-3 rounded-xl" style={{ background: "#F8FAFC" }}>
                         {[
                           { label: "HẠN MỨC VAY", value: p.limit, unit: p.limitUnit },
-                          { label: "GIẢI NGÂN",    value: p.disburse, unit: "" },
+                          { label: "GIẢI NGÂN", value: p.disburse, unit: "" },
                           { label: "THỜI GIAN VAY", value: p.term, unit: p.termUnit },
                         ].map((s) => (
                           <div key={s.label} className="text-center">
@@ -308,7 +378,7 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
                         <button onClick={onOpenConsult} className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-95" style={{ background: accentColor }}>
                           Đăng ký ngay →
                         </button>
-                        <button onClick={() => { const product = LOAN_PRODUCTS.find((lp) => lp.id === p.id); if (product) setSelectedProduct(product); }}
+                        <button onClick={() => { const product = LOAN_PRODUCTS.find((lp) => lp.id === p.id); if (product) navigate(`/vay-tieu-dung/${product.slug}`); }}
                           className="flex-1 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all hover:bg-gray-50 active:scale-95"
                           style={{ borderColor: accentColor, color: accentColor }}>
                           Xem chi tiết
@@ -421,10 +491,7 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── PARTNERS ── */}
       <PartnerSlider />
-
-      <ProductDetailModal product={selectedProduct} onClose={() => setSelectedProduct(null)} onConsult={onOpenConsult} />
     </div>
   );
 }

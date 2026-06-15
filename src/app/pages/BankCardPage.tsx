@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { CreditCard, Wallet, Zap, Shield, Gift, Globe, ArrowRight } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { ProductDetailModal, BANK_PRODUCTS, type BankProduct } from "../components/ProductDetailModal";
+import { BANK_PRODUCTS, type BankProduct } from "../../data/products";
 import { FadeUp, ScaleIn, StaggerContainer, StaggerItem, HeroEntrance, HoverCard } from "../components/animations";
 
 const HERO_BG = "https://images.unsplash.com/photo-1589758438368-0ad531db3366?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxiYW5rJTIwY3JlZGl0JTIwY2FyZCUyMGZpbmFuY2lhbCUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzgwODE4MjE3fDA&ixlib=rb-4.1.0&q=80&w=1080";
@@ -18,7 +19,7 @@ const benefits = [
 interface BankCardPageProps { onOpenConsult: () => void; }
 
 export function BankCardPage({ onOpenConsult }: BankCardPageProps) {
-  const [selected, setSelected] = useState<BankProduct | null>(null);
+  const navigate = useNavigate();
 
   return (
     <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
@@ -108,7 +109,7 @@ export function BankCardPage({ onOpenConsult }: BankCardPageProps) {
                       style={{ background: "#16A34A" }}>
                       Đăng ký ngay
                     </a>
-                    <button onClick={() => setSelected(p)}
+                    <button onClick={() => navigate(`/the-ngan-hang/${p.slug}`)}
                       className="flex-1 py-2.5 rounded-lg text-sm font-semibold border-2 transition-all hover:bg-green-50 flex items-center justify-center gap-1"
                       style={{ borderColor: "#16A34A", color: "#16A34A" }}>
                       Xem chi tiết <ArrowRight className="w-3.5 h-3.5" />
@@ -117,17 +118,7 @@ export function BankCardPage({ onOpenConsult }: BankCardPageProps) {
                 </HoverCard>
               </StaggerItem>
             ))}
-            <StaggerItem>
-              <div className="bg-gradient-to-br from-purple-600 to-purple-900 rounded-2xl p-6 text-white flex flex-col justify-between h-full">
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Chưa biết chọn thẻ nào?</h3>
-                  <p className="text-purple-200 text-sm leading-relaxed mb-6">Mỗi thẻ có ưu đãi khác nhau. Để chuyên viên gợi ý thẻ phù hợp với thói quen chi tiêu của bạn.</p>
-                </div>
-                <button onClick={onOpenConsult} className="py-3 px-5 rounded-xl font-semibold text-[#1E293B] text-sm w-fit" style={{ background: "#F59E0B" }}>
-                  Tư vấn chọn thẻ
-                </button>
-              </div>
-            </StaggerItem>
+
           </StaggerContainer>
         </div>
       </section>
@@ -169,9 +160,6 @@ export function BankCardPage({ onOpenConsult }: BankCardPageProps) {
           </ScaleIn>
         </div>
       </section>
-
-      {/* Modal */}
-      <ProductDetailModal product={selected} onClose={() => setSelected(null)} onConsult={onOpenConsult} />
     </div>
   );
 }

@@ -38,6 +38,12 @@ interface ConsultationModalProps {
 
 export function ConsultationModal({ open, onClose }: ConsultationModalProps) {
   const [name, setName] = useState("");
+  const capitalizeWords = (str: string) =>
+    str.trim()
+      .split(/\s+/)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+
   const [phone, setPhone] = useState("");
   const [need, setNeed] = useState<NeedType>("");
   const [amount, setAmount] = useState("");
@@ -82,7 +88,9 @@ export function ConsultationModal({ open, onClose }: ConsultationModalProps) {
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
 
     // Gửi data về Google Sheet (fire-and-forget, không block UI)
-    submitToSheet({ name, phone, need, amount, duration, product: loanProduct || bankProduct, notes }).catch(console.error);
+    const formattedName = name.trim().split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+    const formattedNotes = notes.trim() ? notes.trim().charAt(0).toUpperCase() + notes.trim().slice(1) : '';
+    submitToSheet({ name: formattedName, phone, need, amount, duration, product: loanProduct || bankProduct, notes: formattedNotes }).catch(console.error);
 
     setSubmitted(true);
   };
@@ -154,7 +162,7 @@ export function ConsultationModal({ open, onClose }: ConsultationModalProps) {
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         </span>
                         <input type="text" value={name} placeholder="Họ và tên"
-                          onChange={(e) => { setName(e.target.value); clearErr("name"); }}
+                          onChange={(e) => { setName(capitalizeWords(e.target.value)); clearErr("name"); }}
                           className={`${inputCls("name")} pl-8`} />
                       </div>
                       {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}

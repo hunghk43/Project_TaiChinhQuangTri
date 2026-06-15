@@ -9,6 +9,7 @@ interface NewsCardProps {
   excerpt: string;
   date: string;
   readTime: string;
+  onClick?: () => void;
 }
 
 const categoryColors: Record<string, string> = {
@@ -18,12 +19,14 @@ const categoryColors: Record<string, string> = {
   "Tin tức thị trường": "bg-orange-100 text-orange-700",
 };
 
-export function NewsCard({ image, category, title, excerpt, date, readTime }: NewsCardProps) {
+export function NewsCard({ image, category, title, excerpt, date, readTime, onClick }: NewsCardProps) {
   const colorClass = categoryColors[category] || "bg-gray-100 text-gray-700";
 
   return (
     <div
-      className="bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-200 hover:shadow-lg hover:-translate-y-1 flex flex-col"
+      onClick={onClick}
+      role="button"
+      className="bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-200 hover:shadow-lg hover:-translate-y-1 flex flex-col cursor-pointer"
       style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}
     >
       <div className="aspect-[4/3] overflow-hidden bg-gray-100">
