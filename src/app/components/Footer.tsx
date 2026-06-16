@@ -11,7 +11,7 @@ export function Footer() {
             <div className="flex items-center mb-4">
               <span className="font-bold text-xl leading-none" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
                 <span style={{ color: "#4ADE80" }}>Tài Chính </span>
-                <span> </span>
+              
                 <span style={{ color: "#FB923C" }}> Quảng Trị</span>
               </span>
             </div>
