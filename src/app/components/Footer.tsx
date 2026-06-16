@@ -108,7 +108,7 @@ export function Footer() {
           <p className="text-xs text-green-500 leading-relaxed mb-3">
             <strong className="text-green-400">Miễn trừ trách nhiệm:</strong> Tài Chính Quảng Trị là kênh thông tin và kết nối, không phải tổ chức tín dụng, ngân hàng hay công ty tài chính. Mọi quyết định vay vốn là trách nhiệm của khách hàng. Lãi suất và điều kiện vay phụ thuộc vào từng đối tác. Vui lòng đọc kỹ điều khoản trước khi ký kết hợp đồng.
           </p>
-          <p className="text-xs text-green-600">© 2026 Tài Chính Quảng Trị. Tất cả quyền được bảo lưu.</p>
+
         </div>
       </div>
     </footer>

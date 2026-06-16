@@ -1,213 +1,26 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { Search, ChevronRight, ChevronLeft } from "lucide-react";
 import { NewsCard } from "../components/NewsCard";
 import { FadeUp, FadeIn, StaggerContainer, StaggerItem, HeroEntrance } from "../components/animations";
+import { allArticles } from "../../data/articles";
 
-// Ảnh riêng cho từng bài — chủ đề khớp với nội dung
-// P1-1: tính lãi suất — máy tính tài chính
-const A1 = "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=400&q=80";
-// P1-2: top sản phẩm vay — ký hợp đồng
-const A2 = "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&q=80";
-// P1-3: thẻ tín dụng hoàn tiền — ví thẻ
-const A3 = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80";
-// P1-4: lãi suất ngân hàng — biểu đồ thị trường
-const A4 = "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80";
-// P1-5: nợ xấu CIC — hồ sơ giấy tờ
-const A5 = "https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=400&q=80";
-// P1-6: vay không thế chấp — bắt tay ký kết
-const A6 = "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=80";
-// P2-1: điểm tín dụng CIC — màn hình điểm số
-const A7 = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80";
-// P2-2: FE Credit — người dùng app điện thoại
-const A8 = "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&q=80";
-// P2-3: MB Bank online — mở tài khoản laptop
-const A9 = "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=400&q=80";
-// P2-4: thị trường Quảng Trị — phố thị
-const A10 = "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80";
-// P2-5: tín chấp vs thế chấp — cân bằng
-const A11 = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80";
-// P2-6: SHB Finance — người dùng nông thôn
-const A12 = "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80";
-// P3-1: VPBank NEO — app ngân hàng số
-const A13 = "https://images.unsplash.com/photo-1616077168712-fc6c788db4af?w=400&q=80";
-// P3-2: quản lý tài chính cá nhân — lập kế hoạch
-const A14 = "https://images.unsplash.com/photo-1554224155-1696413565d3?w=400&q=80";
-// P3-3: F88 Sawad cầm cố xe — xe máy
-const A15 = "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80";
-// P3-4: ngân hàng số — công nghệ fintech
-const A16 = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80";
-// P3-5: lãi suất thực tế — tờ hợp đồng đọc kỹ
-const A17 = "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400&q=80";
-// P3-6: UOB thẻ tín dụng — thẻ thanh toán
-const A18 = "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&q=80";
+
 
 const categories = ["Tất cả", "Vay tiêu dùng", "Ngân hàng & Thẻ", "Kiến thức tài chính", "Tin tức thị trường"];
 
-const allArticles = [
-  // ── PAGE 1 ──
-  {
-    image: A1,
-    category: "Kiến thức tài chính",
-    title: "Cách tính lãi suất vay tiêu dùng — Bạn đang trả bao nhiêu thực sự?",
-    excerpt: "Nhiều người vay tiêu dùng không biết cách tính lãi thực tế. Bài viết này hướng dẫn bạn cách tính APR và so sánh sản phẩm.",
-    date: "05/06/2026",
-    readTime: "5 phút đọc",
-  },
-  {
-    image: A2,
-    category: "Vay tiêu dùng",
-    title: "Top 5 sản phẩm vay tiêu dùng lãi suất thấp nhất 2026 tại Quảng Trị",
-    excerpt: "Chúng tôi tổng hợp và so sánh 5 sản phẩm vay tiêu dùng có lãi suất cạnh tranh nhất hiện nay tại Quảng Trị.",
-    date: "03/06/2026",
-    readTime: "7 phút đọc",
-  },
-  {
-    image: A3,
-    category: "Ngân hàng & Thẻ",
-    title: "Thẻ tín dụng nào hoàn tiền nhiều nhất 2026? So sánh chi tiết",
-    excerpt: "So sánh tỷ lệ hoàn tiền của 10 thẻ tín dụng phổ biến nhất tại Việt Nam để giúp bạn chọn đúng.",
-    date: "01/06/2026",
-    readTime: "8 phút đọc",
-  },
-  {
-    image: A4,
-    category: "Tin tức thị trường",
-    title: "Lãi suất ngân hàng tháng 6/2026: Xu hướng và dự báo",
-    excerpt: "Ngân hàng Nhà nước giữ nguyên lãi suất điều hành. Điều này ảnh hưởng thế nào đến người vay tiêu dùng?",
-    date: "28/05/2026",
-    readTime: "4 phút đọc",
-  },
-  {
-    image: A5,
-    category: "Kiến thức tài chính",
-    title: "Nợ xấu là gì? Cách kiểm tra và xử lý nợ xấu hiệu quả",
-    excerpt: "Hướng dẫn cách kiểm tra lịch sử tín dụng, phân loại nợ và các bước cải thiện điểm tín dụng.",
-    date: "25/05/2026",
-    readTime: "6 phút đọc",
-  },
-  {
-    image: A6,
-    category: "Vay tiêu dùng",
-    title: "Vay tiêu dùng không thế chấp: Điều kiện, hồ sơ và những điều cần biết",
-    excerpt: "Tổng hợp đầy đủ điều kiện, hồ sơ cần thiết và lưu ý quan trọng khi vay tiêu dùng không cần tài sản đảm bảo.",
-    date: "20/05/2026",
-    readTime: "10 phút đọc",
-  },
-
-  // ── PAGE 2 ──
-  {
-    image: A7,
-    category: "Kiến thức tài chính",
-    title: "Điểm tín dụng CIC là gì? Cách tra cứu và cải thiện điểm tín dụng cá nhân",
-    excerpt: "CIC là trung tâm thông tin tín dụng quốc gia. Điểm tín dụng của bạn ảnh hưởng trực tiếp đến khả năng được duyệt vay.",
-    date: "18/05/2026",
-    readTime: "6 phút đọc",
-  },
-  {
-    image: A8,
-    category: "Vay tiêu dùng",
-    title: "Vay tiêu dùng FE Credit 2026: Điều kiện, hạn mức và quy trình đăng ký",
-    excerpt: "Hướng dẫn chi tiết cách đăng ký vay tiêu dùng FE Credit online, từ điều kiện đến giải ngân nhanh trong ngày.",
-    date: "15/05/2026",
-    readTime: "8 phút đọc",
-  },
-  {
-    image: A9,
-    category: "Ngân hàng & Thẻ",
-    title: "Mở tài khoản MB Bank online 2026 — Nhận ngay ưu đãi",
-    excerpt: "MB Bank cho phép mở tài khoản 100% online qua app MBBank chỉ trong 5 phút. Cùng tìm hiểu quy trình và ưu đãi.",
-    date: "12/05/2026",
-    readTime: "5 phút đọc",
-  },
-  {
-    image: A10,
-    category: "Tin tức thị trường",
-    title: "Thị trường tài chính tiêu dùng Quảng Trị: Những điểm nổi bật đáng chú ý",
-    excerpt: "Nhìn lại bức tranh tài chính tiêu dùng tỉnh Quảng Trị trong nửa đầu 2026 và những xu hướng đáng theo dõi.",
-    date: "10/05/2026",
-    readTime: "5 phút đọc",
-  },
-  {
-    image: A11,
-    category: "Kiến thức tài chính",
-    title: "So sánh vay tín chấp và vay thế chấp: Nên chọn loại nào?",
-    excerpt: "Phân tích ưu nhược điểm của hai hình thức vay phổ biến nhất để giúp bạn đưa ra quyết định phù hợp với hoàn cảnh.",
-    date: "08/05/2026",
-    readTime: "7 phút đọc",
-  },
-  {
-    image: A12,
-    category: "Vay tiêu dùng",
-    title: "SHB Finance — Giải pháp vay linh hoạt cho người thu nhập thấp",
-    excerpt: "SHB Finance có chính sách xét duyệt linh hoạt, phù hợp với người có thu nhập không ổn định hoặc làm việc tự do.",
-    date: "05/05/2026",
-    readTime: "6 phút đọc",
-  },
-
-  // ── PAGE 3 ──
-  {
-    image: A13,
-    category: "Ngân hàng & Thẻ",
-    title: "VPBank NEO 2026: Tài khoản số thế hệ mới với nhiều ưu đãi",
-    excerpt: "VPBank NEO là tài khoản số dành cho giới trẻ với nhiều tính năng hiện đại, lãi suất tiết kiệm cao và cashback hấp dẫn.",
-    date: "02/05/2026",
-    readTime: "5 phút đọc",
-  },
-  {
-    image: A14,
-    category: "Kiến thức tài chính",
-    title: "Bí quyết quản lý tài chính cá nhân hiệu quả với thu nhập dưới 10 triệu",
-    excerpt: "Với thu nhập hạn chế, việc lập kế hoạch chi tiêu thông minh sẽ giúp bạn tiết kiệm và đạt mục tiêu tài chính dễ hơn.",
-    date: "29/04/2026",
-    readTime: "8 phút đọc",
-  },
-  {
-    image: A15,
-    category: "Vay tiêu dùng",
-    title: "F88 và Sawad — Hai giải pháp cầm cố xe nhanh tại Quảng Trị",
-    excerpt: "So sánh chi tiết F88 và Sawad về lãi suất, thủ tục và thời gian giải ngân khi vay cầm cố xe máy tại Quảng Trị.",
-    date: "25/04/2026",
-    readTime: "9 phút đọc",
-  },
-  {
-    image: A16,
-    category: "Tin tức thị trường",
-    title: "Ngân hàng số tại Việt Nam 2026: Cuộc đua công nghệ và tiện ích",
-    excerpt: "TNEX, MB, VPBank NEO đang cạnh tranh quyết liệt trong phân khúc ngân hàng số. Người dùng được hưởng lợi gì?",
-    date: "22/04/2026",
-    readTime: "6 phút đọc",
-  },
-  {
-    image: A17,
-    category: "Kiến thức tài chính",
-    title: "Lãi suất thực tế vs lãi suất danh nghĩa: Đừng để bị nhầm lẫn khi vay",
-    excerpt: "Lãi suất 1%/tháng nghe có vẻ thấp, nhưng APR thực sự là bao nhiêu? Cách đọc hợp đồng vay để không bị thiệt.",
-    date: "18/04/2026",
-    readTime: "7 phút đọc",
-  },
-  {
-    image: A18,
-    category: "Ngân hàng & Thẻ",
-    title: "UOB ONE Card: Thẻ tín dụng hoàn tiền cao nhất cho chi tiêu ăn uống",
-    excerpt: "UOB ONE Card đang có chương trình hoàn tiền lên đến 10% tại các nhà hàng và siêu thị. Chi tiết điều kiện áp dụng.",
-    date: "15/04/2026",
-    readTime: "5 phút đọc",
-  },
-];
-
 const ITEMS_PER_PAGE = 6;
-const TOTAL_PAGES = 3;
-
-const featuredArticles = allArticles.slice(0, 3);
 
 interface NewsPageProps {
   onOpenConsult: () => void;
 }
 
 export function NewsPage({ onOpenConsult }: NewsPageProps) {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("Tất cả");
   const [currentPage, setCurrentPage] = useState(1);
+  const featuredArticles = allArticles.slice(0, 3);
 
   // Khi search hoặc filter thay đổi, reset về page 1
   const handleSearch = (val: string) => { setSearch(val); setCurrentPage(1); };
@@ -284,7 +97,7 @@ export function NewsPage({ onOpenConsult }: NewsPageProps) {
                   <StaggerContainer key={currentPage} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {paginated.map((article, i) => (
                       <StaggerItem key={`${currentPage}-${i}`}>
-                        <NewsCard {...article} />
+                        <NewsCard {...article} onClick={() => navigate(`/tin-tuc/${article.slug}`)} />
                       </StaggerItem>
                     ))}
                   </StaggerContainer>

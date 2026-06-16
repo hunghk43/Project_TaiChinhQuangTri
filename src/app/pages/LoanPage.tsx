@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { ChevronDown, Filter, ArrowRight, AlertTriangle, Zap } from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { ProductDetailModal, LOAN_PRODUCTS, type LoanProduct } from "../components/ProductDetailModal";
+import { LOAN_PRODUCTS, type LoanProduct } from "../../data/products";
 import { FadeUp, FadeIn, ScaleIn, StaggerContainer, StaggerItem, HeroEntrance } from "../components/animations";
 
 const HERO_BG = "https://images.unsplash.com/photo-1613243555988-441166d4d6fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYW5rJTIwY3JlZGl0JTIwY2FyZCUyMGZpbmFuY2lhbCUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzgwODE4MjE3fDA&ixlib=rb-4.1.0&q=80&w=1080";
@@ -153,9 +154,9 @@ function SmallCard({ p, onDetail }: { p: LoanProduct; onDetail: () => void }) {
 interface LoanPageProps { onOpenConsult: () => void; }
 
 export function LoanPage({ onOpenConsult }: LoanPageProps) {
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState("Tất cả");
   const [openFaq, setOpenFaq] = useState("");
-  const [selected, setSelected] = useState<LoanProduct | null>(null);
 
   const allFiltered = activeFilter === "Tất cả"
     ? LOAN_PRODUCTS
@@ -220,12 +221,12 @@ export function LoanPage({ onOpenConsult }: LoanPageProps) {
           {featured.length > 0 && (
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
               <StaggerItem>
-                <FeaturedCard p={featured[0]} onDetail={() => setSelected(featured[0])}
+                <FeaturedCard p={featured[0]} onDetail={() => navigate(`/vay-tieu-dung/${featured[0].slug}`)}
                   bg="#ECFDF5" btnColor="#16A34A" badgeText="PHÊ DUYỆT NHANH" badgeColor="#16A34A" />
               </StaggerItem>
               {featured[1] && (
                 <StaggerItem>
-                  <FeaturedCard p={featured[1]} onDetail={() => setSelected(featured[1])}
+                  <FeaturedCard p={featured[1]} onDetail={() => navigate(`/vay-tieu-dung/${featured[1].slug}`)}
                     bg="#FFFBEB" btnColor="#D97706" badgeText="NỔI BẬT" badgeColor="#F59E0B" />
                 </StaggerItem>
               )}
@@ -237,7 +238,7 @@ export function LoanPage({ onOpenConsult }: LoanPageProps) {
             <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {rest.map((p) => (
                 <StaggerItem key={p.id}>
-                  <SmallCard p={p} onDetail={() => setSelected(p)} />
+                  <SmallCard p={p} onDetail={() => navigate(`/vay-tieu-dung/${p.slug}`)} />
                 </StaggerItem>
               ))}
               <StaggerItem>
@@ -353,8 +354,6 @@ export function LoanPage({ onOpenConsult }: LoanPageProps) {
           </ScaleIn>
         </div>
       </section>
-
-      <ProductDetailModal product={selected} onClose={() => setSelected(null)} onConsult={onOpenConsult} />
     </div>
   );
 }
