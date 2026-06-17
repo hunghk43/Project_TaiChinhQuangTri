@@ -5,7 +5,7 @@
 > Kênh tư vấn và kết nối sản phẩm tài chính uy tín tại tỉnh Quảng Trị, Việt Nam.  
 > Miễn phí tư vấn · Bảo mật thông tin · Hỗ trợ đa kênh
 
-🌐 **Live:** [taichinhqtri.vercel.app](https://taichinhqtri.vercel.app)
+🌐 **Live:** [taichinhqtri.vercel.app](https://www.taichinhquangtri.com.vn/)
 
 ---
 
