@@ -77,14 +77,17 @@ export function NewsPage({ onOpenConsult }: NewsPageProps) {
 
             {/* Articles */}
             <div className="flex-1 min-w-0">
-              <FadeIn className="flex flex-wrap gap-2 mb-6">
-                {categories.map((cat) => (
-                  <button key={cat} onClick={() => handleCategory(cat)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all ${activeCategory === cat ? "text-white" : "bg-white text-gray-500 border border-gray-200 hover:border-green-300"}`}
-                    style={activeCategory === cat ? { background: "#16A34A" } : {}}>
-                    {cat}
-                  </button>
-                ))}
+              <FadeIn className="mb-6">
+                {/* Category tabs — horizontal scroll on mobile */}
+                <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 sm:mx-0 px-4 sm:px-0 flex-nowrap sm:flex-wrap">
+                  {categories.map((cat) => (
+                    <button key={cat} onClick={() => handleCategory(cat)}
+                      className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap flex-shrink-0 ${activeCategory === cat ? "text-white" : "bg-white text-gray-500 border border-gray-200 hover:border-green-300"}`}
+                      style={activeCategory === cat ? { background: "#16A34A" } : {}}>
+                      {cat}
+                    </button>
+                  ))}
+                </div>
               </FadeIn>
 
               {paginated.length === 0 ? (

@@ -122,7 +122,7 @@ interface HomePageProps { onOpenConsult: () => void; }
 // ── Partner marquee ──────────────────────────────────────────────────────────
 function PartnerSlider() {
   return (
-    <section className="py-12 bg-white">
+    <section className="py-12 bg-white overflow-hidden">
       <FadeUp>
         <p className="text-center text-base font-bold uppercase tracking-widest mb-8" style={{ color: "#16A34A", letterSpacing: "0.15em" }}>
           Đối tác tài chính
@@ -131,8 +131,8 @@ function PartnerSlider() {
       <div className="overflow-hidden">
         <div className="flex gap-6 partner-marquee">
           {[...partners, ...partners].map((p, i) => (
-            <div key={i} className="flex-shrink-0 bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-4 flex items-center justify-center hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-default" style={{ width: 140, height: 72 }}>
-              <img src={p.logo} alt={p.name} className="max-h-10 max-w-full object-contain" />
+            <div key={i} className="flex-shrink-0 bg-white rounded-2xl border border-gray-100 shadow-sm px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-center hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-default" style={{ width: 120, height: 64 }}>
+              <img src={p.logo} alt={p.name} className="max-h-9 max-w-full object-contain" />
             </div>
           ))}
         </div>
@@ -152,12 +152,12 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
       {/* ── HERO — entrance animation ── */}
 
       {/* ── HERO — modern minimalist fintech design ── */}
-      <section className="relative min-h-[700px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[85vh] sm:min-h-[700px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback src={HERO_BG} alt="Hero background" className="w-full h-full object-cover scale-105" style={{ filter: "blur(2px)" }} />
           <div className="absolute inset-0" style={{ background: "rgba(10,42,22,0.78)" }} />
         </div>
-        <div className="relative max-w-[1000px] mx-auto px-6 text-center flex flex-col items-center gap-5 py-20">
+        <div className="relative w-full max-w-[1000px] mx-auto px-5 sm:px-6 text-center flex flex-col gap-4 sm:gap-5 py-20 items-center">
 
           {/* Badge */}
           <HeroEntrance index={0}>
@@ -176,8 +176,8 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
 
           {/* Subtitle */}
           <HeroEntrance index={2}>
-            <p className="text-white/75 text-base max-w-xl leading-relaxed mx-auto">
-              So sánh vay tiêu dùng, mở tài khoản ngân hàng – miễn phí tư vấn,<br className="hidden sm:block" /> không phát sinh chi phí ẩn.
+            <p className="text-white/75 text-sm sm:text-base max-w-lg leading-relaxed mx-auto">
+              So sánh vay tiêu dùng, mở tài khoản ngân hàng – miễn phí tư vấn, không phát sinh chi phí ẩn.
             </p>
           </HeroEntrance>
 
@@ -195,7 +195,7 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
 
           {/* Trust Features */}
           <HeroEntrance index={4}>
-            <div className="flex flex-col sm:flex-row justify-center gap-10 text-white mt-6">
+            <div className="flex flex-col sm:flex-row justify-center gap-6 sm:gap-10 text-white mt-6">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full border border-green-400/50 flex items-center justify-center bg-green-900/40 flex-shrink-0">
                   <Shield className="w-4 h-4 text-green-400" />
@@ -236,22 +236,25 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
                 </p>
                 <div className="flex-1 h-px bg-white/20 max-w-[80px]" />
               </div>
-              <div className="flex justify-center items-center divide-x divide-white/20">
-                {[
-                  { src: mb, alt: "MB Financial" },
-                  { src: fe, alt: "FE Credit" },
-                  { src: tnex, alt: "TNEX" },
-                  { src: shb, alt: "SHB Finance" },
-                  { src: vib, alt: "VIB Finance" },
-                ].map((logo) => (
-                  <div
-                    key={logo.alt}
-                    className="flex items-center justify-center px-5 first:pl-0 last:pr-0 opacity-80 hover:opacity-100 transition-opacity duration-200"
-                    style={{ height: 56 }}
-                  >
-                    <img src={logo.src} alt={logo.alt} className="max-h-10 max-w-[110px] object-contain" />
-                  </div>
-                ))}
+              {/* Scrollable on mobile, centered on desktop */}
+              <div className="overflow-x-auto scrollbar-hide -mx-2 px-2">
+                <div className="flex items-center justify-start sm:justify-center divide-x divide-white/20 min-w-max sm:min-w-0 mx-auto">
+                  {[
+                    { src: mb, alt: "MB Financial" },
+                    { src: fe, alt: "FE Credit" },
+                    { src: tnex, alt: "TNEX" },
+                    { src: shb, alt: "SHB Finance" },
+                    { src: vib, alt: "VIB Finance" },
+                  ].map((logo) => (
+                    <div
+                      key={logo.alt}
+                      className="flex items-center justify-center px-4 sm:px-5 first:pl-0 last:pr-0 opacity-80 hover:opacity-100 transition-opacity duration-200 flex-shrink-0"
+                      style={{ height: 56 }}
+                    >
+                      <img src={logo.src} alt={logo.alt} className="max-h-9 sm:max-h-10 max-w-[90px] sm:max-w-[110px] object-contain" />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </HeroEntrance>
@@ -263,8 +266,8 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
 
       {/* ── STATS BAR — stagger counter ── */}
       <section style={{ background: "#0F4C2A" }} className="py-6">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-0 divide-x divide-green-700">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-0 divide-x divide-green-700">
             {stats.map((stat, i) => (
               <AnimatedStat key={stat.value} value={stat.value} label={stat.label} />
             ))}
@@ -470,17 +473,17 @@ export function HomePage({ onOpenConsult }: HomePageProps) {
       </section>
 
       {/* ── CTA — scale in ── */}
-      <section className="py-16" style={{ background: "linear-gradient(135deg, #0F4C2A 0%, #16A34A 100%)" }}>
-        <div className="max-w-[800px] mx-auto px-6 text-center">
+      <section className="py-12 sm:py-16" style={{ background: "linear-gradient(135deg, #0F4C2A 0%, #16A34A 100%)" }}>
+        <div className="max-w-[800px] mx-auto px-4 sm:px-6 text-center">
           <ScaleIn>
-            <h2 className="font-bold text-white mb-3" style={{ fontSize: "clamp(22px, 4vw, 36px)" }}>
+            <h2 className="font-bold text-white mb-3" style={{ fontSize: "clamp(20px, 4vw, 36px)" }}>
               Sẵn sàng tìm giải pháp tài chính cho bạn?
             </h2>
-            <p className="text-white/80 text-sm mb-8 leading-relaxed">
+            <p className="text-white/80 text-sm mb-6 sm:mb-8 leading-relaxed">
               Đăng ký ngay hôm nay — miễn phí tư vấn, không ràng buộc. Chuyên viên sẽ liên hệ trong 30 phút.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <button onClick={onOpenConsult} className="px-8 py-4 rounded-xl font-semibold text-[#1E293B] transition-all hover:opacity-90 active:scale-95" style={{ background: "#F59E0B" }}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+              <button onClick={onOpenConsult} className="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-[#1E293B] transition-all hover:opacity-90 active:scale-95" style={{ background: "#F59E0B" }}>
                 Đăng ký tư vấn miễn phí
               </button>
               <a href="tel:0848050626" className="flex items-center gap-2 text-white font-semibold text-base hover:text-[#F59E0B] transition-colors">

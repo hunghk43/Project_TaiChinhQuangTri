@@ -24,7 +24,7 @@ export function BankCardPage({ onOpenConsult }: BankCardPageProps) {
   return (
     <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
       {/* HERO */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden pt-16">
+      <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center overflow-hidden pt-16">
         <div className="absolute inset-0">
           <ImageWithFallback src={HERO_BG} alt="Thẻ ngân hàng" className="w-full h-full object-cover" />
           <div className="absolute inset-0" style={{ background: "rgba(15,76,42,0.85)" }} />
@@ -149,12 +149,12 @@ export function BankCardPage({ onOpenConsult }: BankCardPageProps) {
       </section>
 
       {/* CTA */}
-      <section className="py-14" style={{ background: "linear-gradient(135deg, #0F4C2A, #16A34A)" }}>
-        <div className="max-w-[700px] mx-auto px-6 text-center">
+      <section className="py-12 sm:py-14" style={{ background: "linear-gradient(135deg, #0F4C2A, #16A34A)" }}>
+        <div className="max-w-[700px] mx-auto px-4 sm:px-6 text-center">
           <ScaleIn>
-            <h2 className="font-bold text-white mb-3 text-2xl">Mở thẻ ngay hôm nay</h2>
+            <h2 className="font-bold text-white mb-3" style={{ fontSize: "clamp(20px, 4vw, 28px)" }}>Mở thẻ ngay hôm nay</h2>
             <p className="text-white/80 text-sm mb-6">Nhận quà hấp dẫn, tư vấn miễn phí từ chuyên viên</p>
-            <button onClick={onOpenConsult} className="px-8 py-4 rounded-xl font-semibold text-[#1E293B]" style={{ background: "#F59E0B" }}>
+            <button onClick={onOpenConsult} className="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-[#1E293B]" style={{ background: "#F59E0B" }}>
               Đăng ký tư vấn miễn phí
             </button>
           </ScaleIn>

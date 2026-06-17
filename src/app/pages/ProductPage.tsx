@@ -96,16 +96,16 @@ export function ProductPage({ onOpenConsult }: ProductPageProps) {
 
           {/* Stats bar */}
           {isLoan && (
-            <div className="rounded-2xl p-6 mb-10 grid grid-cols-2 md:grid-cols-4 gap-6" style={{ background: "#F0FDF4" }}>
+            <div className="rounded-2xl p-4 sm:p-6 mb-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6" style={{ background: "#F0FDF4" }}>
               {[
                 { label: "Hạn mức vay",        value: `${p.min} - ${p.max}`, unit: "triệu đồng" },
                 { label: "Thời gian giải ngân", value: p.disbursement,        unit: "Giải ngân nhanh" },
                 { label: "Lãi suất chỉ từ",     value: p.interest,            unit: "/ tháng" },
                 { label: "Kỳ hạn vay",          value: p.duration,            unit: "tháng" },
               ].map((s) => (
-                <div key={s.label} className="text-center md:text-left flex flex-col items-center md:items-start">
-                  <div className="text-[11px] md:text-xs text-gray-500 font-bold uppercase tracking-wider mb-2">{s.label}</div>
-                  <div className="text-2xl md:text-3xl font-extrabold leading-none mb-1.5" style={{ color: accentColor }}>{s.value}</div>
+                <div key={s.label} className="text-center flex flex-col items-center">
+                  <div className="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 sm:mb-2">{s.label}</div>
+                  <div className="text-xl sm:text-2xl md:text-3xl font-extrabold leading-none mb-1" style={{ color: accentColor }}>{s.value}</div>
                   <div className="text-xs text-gray-500 font-medium">{s.unit}</div>
                 </div>
               ))}
@@ -168,15 +168,15 @@ export function ProductPage({ onOpenConsult }: ProductPageProps) {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <a href={product.link} target="_blank" rel="noopener noreferrer"
-              className="py-4 px-8 rounded-xl text-base font-bold text-white text-center flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.98] shadow-md shadow-green-500/20"
-              style={{ background: accentColor, minWidth: "240px" }}>
+              className="w-full sm:w-auto py-4 px-6 sm:px-8 rounded-xl text-base font-bold text-white text-center flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.98] shadow-md shadow-green-500/20"
+              style={{ background: accentColor }}>
               Đăng ký ngay <ExternalLink className="w-5 h-5" />
             </a>
             <button onClick={onOpenConsult}
-              className="py-4 px-8 rounded-xl text-base font-bold border-2 transition-all hover:bg-green-50 active:scale-[0.98]"
-              style={{ borderColor: accentColor, color: accentColor, minWidth: "240px" }}>
+              className="w-full sm:w-auto py-4 px-6 sm:px-8 rounded-xl text-base font-bold border-2 transition-all hover:bg-green-50 active:scale-[0.98]"
+              style={{ borderColor: accentColor, color: accentColor }}>
               Cần tư vấn thêm
             </button>
           </div>

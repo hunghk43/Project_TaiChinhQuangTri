@@ -141,23 +141,38 @@ export function FAQPage({ onOpenConsult }: FAQPageProps) {
       {/* FAQ */}
       <section className="py-12 bg-[#F8FAFC]">
         <div className="max-w-[1200px] mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-8">
-            {/* Sidebar */}
-            <FadeIn className="w-full lg:w-56 flex-shrink-0">
-              <div className="bg-white rounded-2xl p-4 border border-gray-100 sticky top-24">
-                <h3 className="font-semibold text-[#1E293B] mb-3 text-sm">Danh mục</h3>
-                <ul className="space-y-1">
-                  {faqGroups.map((g) => (
-                    <li key={g.id}>
-                      <button onClick={() => setActiveGroup(g.id)}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${activeGroup === g.id ? "bg-green-50 text-[#16A34A] font-medium" : "text-gray-500 hover:bg-gray-50"}`}>
-                        {g.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+            {/* Category — horizontal tabs on mobile, sticky sidebar on desktop */}
+            <div className="w-full lg:w-56 flex-shrink-0">
+              {/* Mobile: horizontal scroll tabs */}
+              <div className="flex lg:hidden gap-2 overflow-x-auto pb-2 -mx-4 px-4 flex-nowrap">
+                {faqGroups.map((g) => (
+                  <button key={g.id} onClick={() => setActiveGroup(g.id)}
+                    className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 transition-colors ${
+                      activeGroup === g.id ? "text-white" : "bg-white text-gray-500 border border-gray-200"
+                    }`}
+                    style={activeGroup === g.id ? { background: "#16A34A" } : {}}>
+                    {g.label}
+                  </button>
+                ))}
               </div>
-            </FadeIn>
+              {/* Desktop: sticky sidebar */}
+              <FadeIn className="hidden lg:block">
+                <div className="bg-white rounded-2xl p-4 border border-gray-100 sticky top-24">
+                  <h3 className="font-semibold text-[#1E293B] mb-3 text-sm">Danh mục</h3>
+                  <ul className="space-y-1">
+                    {faqGroups.map((g) => (
+                      <li key={g.id}>
+                        <button onClick={() => setActiveGroup(g.id)}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${activeGroup === g.id ? "bg-green-50 text-[#16A34A] font-medium" : "text-gray-500 hover:bg-gray-50"}`}>
+                          {g.label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </FadeIn>
+            </div>
 
             {/* FAQ List */}
             <div className="flex-1">
