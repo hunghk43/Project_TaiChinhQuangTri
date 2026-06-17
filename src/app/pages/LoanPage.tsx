@@ -67,7 +67,7 @@ function FeaturedCard({ p, onDetail, bg, btnColor, badgeText, badgeColor }: {
       <div className="border-t border-black/5" />
 
       {/* Row 2: stats inline */}
-      <div className="flex items-center gap-6 text-xs text-gray-500">
+      <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs text-gray-500">
         <span>Hạn mức vay&nbsp;
           <strong className="text-[#1E293B] text-sm font-bold">{p.min} – {p.max} triệu</strong>
         </span>
@@ -123,7 +123,7 @@ function SmallCard({ p, onDetail }: { p: LoanProduct; onDetail: () => void }) {
       <div className="border-t border-gray-100" />
 
       {/* Stats inline */}
-      <div className="flex items-center gap-4 text-xs text-gray-500">
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-gray-500">
         <span>Hạn mức vay&nbsp;<strong className="text-[#1E293B] font-bold">{p.min} – {p.max} triệu</strong></span>
         <span>Giải ngân&nbsp;<strong className="text-[#1E293B] font-bold">{p.disbursement}</strong></span>
       </div>
@@ -168,7 +168,7 @@ export function LoanPage({ onOpenConsult }: LoanPageProps) {
   return (
     <div style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
       {/* HERO */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden pt-16">
+      <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center overflow-hidden pt-16">
         <div className="absolute inset-0">
           <ImageWithFallback src={HERO_BG} alt="Vay tiêu dùng" className="w-full h-full object-cover" />
           <div className="absolute inset-0" style={{ background: "rgba(15,76,42,0.82)" }} />
@@ -207,10 +207,10 @@ export function LoanPage({ onOpenConsult }: LoanPageProps) {
       <section id="products" className="py-16 bg-[#F8FAFC]">
         <div className="max-w-[1200px] mx-auto px-6">
           {/* Filter tabs */}
-          <div className="flex flex-wrap gap-2 mb-8">
+          <div className="flex gap-2 mb-8 overflow-x-auto pb-2 -mx-4 sm:mx-0 px-4 sm:px-0 flex-nowrap sm:flex-wrap">
             {filters.map((f) => (
               <button key={f} onClick={() => setActiveFilter(f)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${activeFilter === f ? "text-white shadow-sm" : "bg-white text-gray-500 border border-gray-200 hover:border-green-300"}`}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap flex-shrink-0 ${activeFilter === f ? "text-white shadow-sm" : "bg-white text-gray-500 border border-gray-200 hover:border-green-300"}`}
                 style={activeFilter === f ? { background: "#16A34A" } : {}}>
                 {f}
               </button>
@@ -342,12 +342,12 @@ export function LoanPage({ onOpenConsult }: LoanPageProps) {
       </section>
 
       {/* CTA */}
-      <section className="py-14" style={{ background: "linear-gradient(135deg, #0F4C2A, #16A34A)" }}>
-        <div className="max-w-[700px] mx-auto px-6 text-center">
+      <section className="py-12 sm:py-14" style={{ background: "linear-gradient(135deg, #0F4C2A, #16A34A)" }}>
+        <div className="max-w-[700px] mx-auto px-4 sm:px-6 text-center">
           <ScaleIn>
-            <h2 className="font-bold text-white mb-3 text-2xl">Bắt đầu hành trình tài chính của bạn</h2>
+            <h2 className="font-bold text-white mb-3" style={{ fontSize: "clamp(20px, 4vw, 28px)" }}>Bắt đầu hành trình tài chính của bạn</h2>
             <p className="text-white/80 text-sm mb-6">Tư vấn miễn phí — không ràng buộc — phản hồi trong 30 phút</p>
-            <button onClick={onOpenConsult} className="px-8 py-4 rounded-xl font-bold text-[#1E293B] transition-all hover:opacity-90 active:scale-95"
+            <button onClick={onOpenConsult} className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-[#1E293B] transition-all hover:opacity-90 active:scale-95"
               style={{ background: "#F59E0B" }}>
               Đăng ký tư vấn miễn phí
             </button>

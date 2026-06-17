@@ -4,8 +4,8 @@ import { Phone, MessageCircle, MapPin, Clock } from "lucide-react";
 export function Footer() {
   return (
     <footer style={{ background: "#0F4C2A", fontFamily: "'Be Vietnam Pro', sans-serif" }}>
-      <div className="max-w-[1200px] mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Col 1: Giới thiệu */}
           <div>
             <div className="flex items-center mb-4">

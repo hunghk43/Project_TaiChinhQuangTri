@@ -133,9 +133,10 @@ export function StaggerItem({ children, className }: { children: ReactNode; clas
 }
 
 // ─── Hero entrance (sequence: title → sub → button) ──────────────────────────
-export function HeroEntrance({ children, index = 0 }: { children: ReactNode; index?: number }) {
+export function HeroEntrance({ children, index = 0, className = "" }: { children: ReactNode; index?: number; className?: string }) {
   return (
     <motion.div
+      className={`w-full ${className}`}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 0.2 + index * 0.15, ease: [0.22, 1, 0.36, 1] }}

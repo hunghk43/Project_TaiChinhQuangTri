@@ -19,6 +19,11 @@ export function Navbar({ onOpenConsult }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
+  // Only homepage has a dark hero background — all other pages need opaque nav
+  const isHomePage = location.pathname === "/";
+  // Nav appears scrolled (opaque) if: not on homepage, OR scrolled past 20px
+  const isOpaque = !isHomePage || scrolled;
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
@@ -27,22 +32,24 @@ export function Navbar({ onOpenConsult }: NavbarProps) {
 
   useEffect(() => {
     setMenuOpen(false);
+    // Reset scroll state when navigating so non-home pages start opaque
+    setScrolled(window.scrollY > 20);
   }, [location.pathname]);
 
   return (
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-white shadow-md" : "bg-transparent"
+          isOpaque ? "bg-white shadow-md" : "bg-transparent"
         }`}
       >
         <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center flex-shrink-0">
             <span className="font-bold text-xl leading-none" style={{ fontFamily: "'Be Vietnam Pro', sans-serif" }}>
-              <span style={{ color: scrolled ? "#16A34A" : "#ffffff" }}>Tài Chính</span>
+              <span style={{ color: isOpaque ? "#16A34A" : "#ffffff" }}>Tài Chính</span>
               <span> </span>
-              <span style={{ color: scrolled ? "#EA580C" : "#FED7AA" }}> Quảng Trị</span>
+              <span style={{ color: isOpaque ? "#EA580C" : "#FED7AA" }}> Quảng Trị</span>
             </span>
           </Link>
 
@@ -57,7 +64,7 @@ export function Navbar({ onOpenConsult }: NavbarProps) {
                   className={`text-sm font-medium relative pb-1 transition-colors duration-200 ${
                     active
                       ? "text-[#16A34A]"
-                      : scrolled
+                      : isOpaque
                       ? "text-[#1E293B] hover:text-[#16A34A]"
                       : "text-white/90 hover:text-white"
                   }`}
@@ -77,7 +84,7 @@ export function Navbar({ onOpenConsult }: NavbarProps) {
             <a
               href="tel:0848050626"
               className="flex items-center gap-1.5 text-sm font-medium transition-colors"
-              style={{ color: scrolled ? "#16A34A" : "#ffffff", fontFamily: "'Be Vietnam Pro', sans-serif" }}
+              style={{ color: isOpaque ? "#16A34A" : "#ffffff", fontFamily: "'Be Vietnam Pro', sans-serif" }}
             >
               <Phone className="w-4 h-4" />
               0848 050 626
@@ -93,9 +100,10 @@ export function Navbar({ onOpenConsult }: NavbarProps) {
 
           {/* Hamburger */}
           <button
-            className="md:hidden p-2 rounded-lg"
-            style={{ color: scrolled ? "#1E293B" : "#ffffff" }}
+            className="md:hidden p-2.5 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center"
+            style={{ color: isOpaque ? "#1E293B" : "#ffffff" }}
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
           >
             {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

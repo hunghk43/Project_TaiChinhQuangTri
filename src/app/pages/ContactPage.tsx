@@ -108,9 +108,9 @@ export function ContactPage({ onOpenConsult }: ContactPageProps) {
       </section>
 
       {/* MAIN */}
-      <section className="py-14 bg-[#F8FAFC]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
+      <section className="py-10 sm:py-14 bg-[#F8FAFC]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-start">
 
             {/* ── LEFT ── */}
             <div className="lg:col-span-2 space-y-5">
@@ -193,7 +193,7 @@ export function ContactPage({ onOpenConsult }: ContactPageProps) {
               {/* QR */}
               <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm text-center">
                 <p className="text-xs text-gray-400 mb-3 font-medium uppercase tracking-wide">Quét QR Zalo</p>
-                <img src={qrzalom} alt="Zalo QR" className="w-32 h-32 mx-auto rounded-xl border border-gray-100 mb-2 object-contain" />
+                <img src={qrzalom} alt="Zalo QR" className="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-xl border border-gray-100 mb-2 object-contain" />
                 <p className="text-[11px] text-gray-400">Mở Zalo → nhấn 📷 quét mã để kết bạn</p>
               </div>
             </div>
